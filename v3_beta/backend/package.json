@@ -1,0 +1,28 @@
+{
+  "name": "claims-os-v3-backend",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "start:dev": "npm run build && node dist/backend/src/main.js",
+    "build": "nest build",
+    "start": "node dist/backend/src/main.js",
+    "test": "set ENABLE_REDIS_SESSIONS=true&& node -r ts-node/register/transpile-only test/session.test.ts && node -r ts-node/register/transpile-only test/auth-security.test.ts",
+    "test:redis-live": "node -r ts-node/register/transpile-only test/session.redis-live.test.ts"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "redis": "^5.11.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.0"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.0",
+    "@nestjs/schematics": "^11.0.0",
+    "@nestjs/testing": "^11.0.0",
+    "@types/node": "^22.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.8.0"
+  }
+}

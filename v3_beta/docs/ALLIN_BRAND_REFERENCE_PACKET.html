@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AllIn Brand Reference Packet</title>
+  <style>
+    :root {
+      --bg: #edf2f8;
+      --panel: #ffffff;
+      --panel-soft: #f4f8fd;
+      --text: #1c2546;
+      --muted: #5f6988;
+      --line: #d8e0ef;
+      --primary: #1f4173;
+      --primary-strong: #162c55;
+      --accent: #7b1e2b;
+      --accent-soft: #b36a75;
+      --success: #157347;
+      --warning: #b88322;
+      --danger: #7b1e2b;
+      --navy-900: #16203f;
+      --navy-800: #1c2b51;
+      --navy-700: #243762;
+      --navy-600: #315085;
+      --fog-100: #dbe4f1;
+      --shadow: rgba(24, 35, 71, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(31, 65, 115, 0.08), transparent 28%),
+        linear-gradient(180deg, var(--bg), #f9fbfe);
+      color: var(--text);
+    }
+
+    .packet {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    .hero,
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 18px 36px var(--shadow);
+    }
+
+    .hero {
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      padding: 28px 28px 24px;
+      background:
+        radial-gradient(circle at 10% 50%, rgba(219, 228, 241, 0.42) 0%, rgba(219, 228, 241, 0.12) 18%, transparent 38%),
+        linear-gradient(90deg, var(--navy-900) 0%, var(--navy-800) 32%, var(--navy-700) 62%, var(--navy-600) 84%, var(--fog-100) 100%);
+      color: #f3f5fb;
+    }
+
+    .hero-brand {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .logo-shell {
+      width: 260px;
+      max-width: 100%;
+      padding: 6px 10px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 10% 50%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 18%, transparent 52%),
+        linear-gradient(90deg, rgba(22, 32, 63, 0.86) 0%, rgba(22, 32, 63, 0.22) 24%, rgba(255, 255, 255, 0.04) 70%, rgba(219, 228, 241, 0.34) 100%);
+      overflow: hidden;
+    }
+
+    .logo-shell img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 2rem;
+      line-height: 1.05;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(243, 245, 251, 0.86);
+      line-height: 1.55;
+      max-width: 640px;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .hero-side-card {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(219, 228, 241, 0.12);
+    }
+
+    .hero-side-card strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .hero-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0 28px 24px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .panel {
+      padding: 22px;
+    }
+
+    .panel h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+
+    .panel h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .color-card {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--panel-soft);
+    }
+
+    .swatch {
+      height: 74px;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .color-meta {
+      display: grid;
+      gap: 4px;
+    }
+
+    .ui-sample {
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--panel-soft), var(--panel));
+    }
+
+    .ui-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .button-primary,
+    .button-ghost,
+    .pill,
+    .status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--primary-strong), var(--primary));
+      color: white;
+      box-shadow: 0 10px 20px rgba(31, 65, 115, 0.18);
+    }
+
+    .button-ghost,
+    .pill {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .status.green {
+      background: rgba(21, 115, 71, 0.12);
+      color: var(--success);
+      border: 1px solid rgba(21, 115, 71, 0.22);
+    }
+
+    .status.yellow {
+      background: rgba(184, 131, 34, 0.12);
+      color: var(--warning);
+      border: 1px solid rgba(184, 131, 34, 0.22);
+    }
+
+    .status.red {
+      background: rgba(123, 30, 43, 0.12);
+      color: var(--danger);
+      border: 1px solid rgba(123, 30, 43, 0.22);
+    }
+
+    .sample-card {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: white;
+    }
+
+    .sample-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    .asset-box {
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      word-break: break-word;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 6px 0 18px;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: white;
+      }
+
+      .packet {
+        max-width: none;
+      }
+
+      .hero,
+      .panel {
+        box-shadow: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 16px;
+      }
+
+      .hero-top,
+      .grid.two,
+      .grid.three {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="packet">
+    <section class="hero">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <div class="logo-shell">
+            <img src="../frontend/src/assets/logos/516B0028-6C02-415F-897F-EC41511F6338.png" alt="AllIn logo" />
+          </div>
+          <div>
+            <h1>AllIn Brand Reference Packet</h1>
+            <p>
+              This packet is the quick-reference guide for keeping AllIn cohesive across product UI, demos, training materials,
+              decks, PDFs, and future marketing surfaces. The goal is a calm, premium, enterprise-grade brand that feels credible
+              in insurance operations.
+            </p>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="hero-side-card">
+            <strong>Brand feel</strong>
+            Calm, trustworthy, operational, modern, and coaching-oriented.
+          </div>
+          <div class="hero-side-card">
+            <strong>Primary use</strong>
+            Product UI, manager dashboard, claims workflow, training, demos, and external brand references.
+          </div>
+          <div class="hero-side-card">
+            <strong>Key rule</strong>
+            Blue leads. Maroon accents. Green/yellow/red are reserved for workflow meaning.
+          </div>
+        </div>
+      </div>
+      <div class="hero-strip">
+        <span class="chip">Enterprise-grade</span>
+        <span class="chip">Claims operations</span>
+        <span class="chip">Supportive, not punitive</span>
+        <span class="chip">High signal, low noise</span>
+        <span class="chip">Designed for SaaS scale</span>
+      </div>
+    </section>
+
+    <section class="grid three">
+      <div class="color-card">
+        <div class="swatch" style="background:#1f4173;"></div>
+        <div class="color-meta">
+          <strong>Primary Blue</strong>
+          <span class="muted">#1F4173</span>
+          <span class="muted">Main trust color for navigation, primary actions, framing, and core system identity.</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="swatch" style="background:#162c55;"></div>
+        <div class="color-meta">
+          <strong>Primary Strong Blue</strong>
+          <span class="muted">#162C55</span>
+          <span class="muted">Used in gradients, anchored headers, and premium primary buttons.</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="swatch" style="background:#7b1e2b;"></div>
+        <div class="color-meta">
+          <strong>Accent Maroon</strong>
+          <span class="muted">#7B1E2B</span>
+          <span class="muted">Use sparingly for emphasis, risk context, and selective premium contrast moments.</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="swatch" style="background:#157347;"></div>
+        <div class="color-meta">
+          <strong>Success Green</strong>
+          <span class="muted">#157347</span>
+          <span class="muted">Reserved for on-track states, completion, and positive workflow signals.</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="swatch" style="background:#b88322;"></div>
+        <div class="color-meta">
+          <strong>Warning Gold</strong>
+          <span class="muted">#B88322</span>
+          <span class="muted">Reserved for watch states and pending attention, not decorative use.</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="swatch" style="background:linear-gradient(135deg,#edf2f8,#f4f8fd);"></div>
+        <div class="color-meta">
+          <strong>Surface System</strong>
+          <span class="muted">#EDF2F8 / #F4F8FD / #D8E0EF / #1C2546 / #5F6988</span>
+          <span class="muted">Background, panels, lines, main text, and secondary text for clean operational readability.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <section class="panel">
+        <h2>Logo Usage</h2>
+        <p class="muted">
+          The AllIn logo should feel integrated into the interface, not pasted on top of it. In product, the logo should blend into the
+          header shell with soft fades or veils rather than appearing as a hard rectangular image.
+        </p>
+        <ul class="list">
+          <li>Use the light logo on lighter product surfaces and the dark logo on deep header or night-mode surfaces.</li>
+          <li>Maintain generous breathing room around the logo in decks, PDFs, and onboarding documents.</li>
+          <li>Do not stretch, recolor, or put heavy boxes behind the mark.</li>
+          <li>When space is tight, crop to a cleaner logo presentation rather than shrinking it until it becomes weak.</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <h2>Brand Voice</h2>
+        <p class="muted">
+          AllIn should sound operational, reassuring, and clear. It should feel like a claims operating system that helps teams do
+          quality work faster, not a punitive surveillance tool.
+        </p>
+        <ul class="list">
+          <li>Use supportive language such as “Needs review,” “Watch closely,” and “Opportunity to improve.”</li>
+          <li>Keep copy concise and useful for repeated daily use.</li>
+          <li>Avoid alarmist phrasing, unnecessary jargon, or overly playful marketing language.</li>
+          <li>Favor clear action and outcomes over abstract product claims.</li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="panel">
+      <h2>UI Reference</h2>
+      <p class="muted">
+        Buttons, chips, panels, and states should feel like one system. The interface should stay calm and premium while preserving
+        clear workflow meaning.
+      </p>
+      <div class="ui-sample" style="margin-top:16px;">
+        <div class="ui-toolbar">
+          <span class="button-primary">Primary Action</span>
+          <span class="button-ghost">Secondary Action</span>
+          <span class="pill">Manager Dashboard</span>
+          <span class="status green">On Track</span>
+          <span class="status yellow">Watch</span>
+          <span class="status red">Needs Review</span>
+        </div>
+        <div class="sample-card">
+          <div class="sample-header">
+            <div>
+              <strong>Operational panel</strong>
+              <div class="muted">Rounded, soft, high-signal panels with minimal border noise.</div>
+            </div>
+            <span class="pill">Claims UI</span>
+          </div>
+          <div class="muted">
+            AllIn panels should support quick scanning, clear ownership, and meaningful state. Green, yellow, and red should reflect
+            workflow logic, not decoration.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <section class="panel">
+        <h2>Usage Rules</h2>
+        <ul class="list">
+          <li>Blue is the main product color across headers, navigation, and system framing.</li>
+          <li>Maroon is the warm accent and should stay controlled.</li>
+          <li>Green, yellow, and red are semantic workflow colors only.</li>
+          <li>Gradients are for depth and polish, not visual noise.</li>
+          <li>Motion should be subtle and confidence-building, not attention-seeking.</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <h2>Avoid</h2>
+        <ul class="list">
+          <li>Too many competing accent colors.</li>
+          <li>Loud alert styling across the entire product.</li>
+          <li>Flat gray utility styling that weakens premium perception.</li>
+          <li>Using workflow colors as generic decoration.</li>
+          <li>Hard boxes behind the logo or inconsistent shadows across surfaces.</li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="panel">
+      <h2>Asset And Source References</h2>
+      <div class="grid two" style="margin-top:16px;">
+        <div class="asset-box">
+          <strong>Primary logo asset</strong>
+          <div class="muted" style="margin-top:6px;">C:\Users\brand\Desktop\AllIn\v3_beta\frontend\src\assets\logos\516B0028-6C02-415F-897F-EC41511F6338.png</div>
+        </div>
+        <div class="asset-box">
+          <strong>Dark logo asset</strong>
+          <div class="muted" style="margin-top:6px;">C:\Users\brand\Desktop\AllIn\v3_beta\frontend\src\assets\logos\3047EA9D-1274-4483-B631-61EA0222B58F.png</div>
+        </div>
+        <div class="asset-box">
+          <strong>Brand tokens</strong>
+          <div class="muted" style="margin-top:6px;">C:\Users\brand\Desktop\AllIn\v3_beta\frontend\src\brand-tokens.css</div>
+        </div>
+        <div class="asset-box">
+          <strong>System guide</strong>
+          <div class="muted" style="margin-top:6px;">C:\Users\brand\Desktop\AllIn\v3_beta\docs\BRAND_SYSTEM.md</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      AllIn Brand Reference Packet | Prepared from the live product brand system for consistent use across UI, demos, training, and external materials.
+    </div>
+  </div>
+</body>
+</html>
